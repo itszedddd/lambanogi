@@ -1,0 +1,26 @@
+/* Glass Morphism Styles */
+body {
+    background: url('lambag.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.2); /* White with transparency */
+    border-radius: 15px;
+    backdrop-filter: blur(10px); /* Frosted glass effect */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.member-card {
+    background: rgba(255, 255, 255, 0.3); /* Light glass effect */
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+#add-member-form {
+    background: rgba(255, 255, 255, 0.3); /* Light glass effect */
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}

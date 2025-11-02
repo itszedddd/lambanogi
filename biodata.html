@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Biodata Form</title>
+<style>
+  body {
+    background-color: black;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: black;
+  }
+  .container {
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: white;
+    padding: 20px 40px 40px 40px;
+    box-sizing: border-box;
+    position: relative;
+  }
+  h1 {
+    text-align: center;
+    font-weight: bold;
+    font-size: 28px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .photo-placeholder {
+    width: 100px;
+    height: 100px;
+    border: 1px solid black;
+    position: absolute;
+    top: 70px;
+    right: 40px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 2px;
+  }
+  .photo-placeholder div {
+    border: 1px solid black;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+  }
+  th.section-header {
+    background-color: black;
+    color: white;
+    text-align: left;
+    font-weight: bold;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+  td.label {
+    width: 20%;
+    padding: 6px 10px;
+    vertical-align: top;
+  }
+  td.input-cell {
+    border-bottom: 1px solid black;
+    padding: 6px 10px;
+    vertical-align: top;
+  }
+  td.spacer {
+    width: 5px;
+  }
+  .inline-row td {
+    border-bottom: none;
+  }
+  .signature-section {
+    margin-top: 20px;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .signature-text {
+    width: 65%;
+    line-height: 1.3;
+  }
+  .signature-line {
+    width: 30%;
+    border-top: 1px solid black;
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>BIODATA</h1>
+    <div class="photo-placeholder">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <table>
+      <!-- Personal Data Section -->
+      <tr><th class="section-header" colspan="6">PERSONAL DATA</th></tr>
+      <tr class="inline-row">
+        <td class="label">Position Desired</td><td class="input-cell"></td>
+        <td class="label" style="width: 10%;">Date</td><td class="input-cell" style="width: 20%;"></td>
+        <td class="label" style="width: 10%;">Gender</td><td class="input-cell" style="width: 20%;"></td>
+      </tr>
+      <tr>
+        <td class="label">Name</td><td class="input-cell" colspan="5"></td>
+      </tr>
+      <tr>
+        <td class="label">City Address</td><td class="input-cell" colspan="5"></td>
+      </tr>
+      <tr>
+        <td class="label">Provincial Address</td><td class="input-cell" colspan="5"></td>
+      </tr>
+      <tr>
+        <td class="label">Telephone</td><td class="input-cell"></td>
+        <td class="label">Cellphone</td><td class="input-cell"></td>
+        <td class="label"></td><td></td>
+      </tr>
+      <tr>
+        <td class="label">Email Address</td><td class="input-cell"></td>
+        <td class="label">Birth of Place</td><td class="input-cell"></td>
+        <td class="label"></td><td></td>
+      </tr>
+      <tr>
+        <td class="label">Date of Birth</td><td class="input-cell"></td>
+        <td class="label">Citizenship</td><td class="input-cell"></td>
+        <td class="label"></td><td></td>
+      </tr>
+      <tr>
+        <td class="label">Civil Status</td><td class="input-cell"></td>
+        <td class="label">Weight</td><td class="input-cell"></td>
+        <td class="label"></td><td></td>
+      </tr>
+      <tr>
+        <td class="label">Height</td><td class="input-cell"></td>
+        <td class="label">Occupation</td><td class="input-cell"></td>
+        <td class="label"></td><td></td>
+      </tr>
+      <tr>
+        <td class="label">Religion</td><td class="input-cell"></td>
+        <td class="label">Occupation</td><td class="input-cell"></td>
+        <td class="label"></td><td></td>
+      </tr>
+      <tr>
+        <td class="label">Spouse</td><td class="input-cell"></td>
+        <td class="label">Occupation</td><td class="input-cell"></td>
+        <td class="label"></td><td></td>
+      </tr>
+      <tr>
+        <td class="label">Name of Children</td><td class="input-cell"></td>
+        <td class="label">Occupation</td><td class="input-cell"></td>
+        <td class="label"></td><td></td>
+      </tr>
+      <tr>
+        <td class="label">Father's Name</td><td class="input-cell"></td>
+        <td class="label">Occupation</td><td class="input-cell"></td>
+        <td class="label"></td><td></td>
+      </tr>
+      <tr>
+        <td class="label">Mother's Name</td><td class="input-cell"></td>
+        <td class="label">Occupation</td><td class="input-cell"></td>
+        <td class="label"></td><td></td>
+      </tr>
+      <tr>
+        <td class="label" colspan="2">Language or dialect spoken and written:</td>
+        <td class="input-cell" colspan="4"></td>
+      </tr>
+      <tr>
+        <td class="label" colspan="2">Person to be contact in case of emergency:</td>
+        <td class="input-cell" colspan="4"></td>
+      </tr>
+      <tr>
+        <td class="label" colspan="2">His or her address and telephone:</td>
+        <td class="input-cell" colspan="4"></td>
+      </tr>
+
+      <!-- Educational Background Section -->
+      <tr><th class="section-header" colspan="6">EDUCATIONAL BACKGROUND</th></tr>
+      <tr>
+        <td class="label">Elementary</td>
+        <td class="input-cell"></td>
+        <td class="label" style="width: 20%;">Year Graduated</td>
+        <td class="input-cell" style="width: 20%;"></td>
+        <td class="label"></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">High School</td>
+        <td class="input-cell"></td>
+        <td class="label" style="width: 20%;">Year Graduated</td>
+        <td class="input-cell" style="width: 20%;"></td>
+        <td class="label"></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">College</td>
+        <td class="input-cell"></td>
+        <td class="label" style="width: 20%;">Year Graduated</td>
+        <td class="input-cell" style="width: 20%;"></td>
+        <td class="label"></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">Degree Received</td>
+        <td class="input-cell" colspan="5"></td>
+      </tr>
+      <tr>
+        <td class="label">Special Skills</td>
+        <td class="input-cell" colspan="5"></td>
+      </tr>
+
+      <!-- Employment Record Section -->
+      <tr><th class="section-header" colspan="6">EMPLOYMENT RECORD</th></tr>
+      <tr>
+        <td class="label">Company Name</td>
+        <td class="input-cell"></td>
+        <td class="label">Position</td>
+        <td class="input-cell"></td>
+        <td class="label">From:</td>
+        <td class="input-cell"></td>
+      </tr>
+      <tr>
+        <td class="label"></td>
+        <td></td>
+        <td class="label"></td>
+        <td></td>
+        <td class="label">To:</td>
+        <td class="input-cell"></td>
+      </tr>
+      <tr>
+        <td class="label">Company Name</td>
+        <td class="input-cell"></td>
+        <td class="label">Position</td>
+        <td class="input-cell"></td>
+        <td class="label">From:</td>
+        <td class="input-cell"></td>
+      </tr>
+      <tr>
+        <td class="label"></td>
+        <td></td>
+        <td class="label"></td>
+        <td></td>
+        <td class="label">To:</td>
+        <td class="input-cell"></td>
+      </tr>
+
+      <!-- Character Reference Section -->
+      <tr><th class="section-header" colspan="6">CHARACTER REFERENCE</th></tr>
+      <tr>
+        <td class="label">Name</td>
+        <td class="input-cell"></td>
+        <td class="label">Company</td>
+        <td class="input-cell"></td>
+        <td class="label">Contact No.</td>
+        <td class="input-cell"></td>
+      </tr>
+      <tr>
+        <td class="label">Position</td>
+        <td class="input-cell"></td>
+        <td class="label"></td>
+        <td></td>
+        <td class="label"></td>
+        <td></td>
+      </tr>
+      <tr>
+        <td class="label">Name</td>
+        <td class="input-cell"></td>
+        <td class="label">Company</td>
+        <td class="input-cell"></td>
+        <td class="label">Contact No.</td>
+        <td class="input-cell"></td>
+      </tr>
+      <tr>
+        <td class="label">Position</td>
+        <td class="input-cell"></td>
+        <td class="label"></td>
+        <td></td>
+        <td class="label"></td>
+        <td></td>
+      </tr>
+    </table>
+
+    <table style="width: 60%; border-collapse: collapse; margin-top: 10px;">
+      <tr>
+        <td class="label" style="width: 40%;">Res. Cert. No</td>
+        <td class="input-cell" style="width: 60%;"></td>
+      </tr>
+      <tr>
+        <td class="label">Issued at</td>
+        <td class="input-cell"></td>
+      </tr>
+      <tr>
+        <td class="label">Issued on</td>
+        <td class="input-cell"></td>
+      </tr>
+      <tr>
+        <td class="label">TIN</td>
+        <td class="input-cell"></td>
+      </tr>
+      <tr>
+        <td class="label">NBI No</td>
+        <td class="input-cell"></td>
+      </tr>
+      <tr>
+        <td class="label">Passport No.</td>
+        <td class="input-cell"></td>
+      </tr>
+    </table>
+
+    <div style="width: 35%; font-size: 11px; line-height: 1.3; float: right; margin-top: 10px;">
+      I here certify that the above information is and correct to the best of my knowledge and belief. I also understand that any misinterpretation will be considered reason for withdrawal of an offer or subsequent dismissal if employed.
+    </div>
+
+    <div class="signature-section" style="clear: both; margin-top: 40px; justify-content: flex-end;">
+      <div class="signature-line" style="width: 300px;">Applicant's Signature</div>
+    </div>
+  </div>
+</body>
+</html>

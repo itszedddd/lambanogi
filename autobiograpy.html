@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Autobiography</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        h1 {
+            color: #3498db;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        h2 {
+            color: #3498db;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        ul{
+            color:antiquewhite;
+
+        }
+        p{
+            color:antiquewhite;
+        }
+        section {
+            margin-bottom: 30px;
+        }
+        .profile-img {
+            width: 150px;
+            border-radius: 50%;
+            margin: 10px auto;
+            display: block;
+        }
+        .timeline-item {
+            margin-bottom: 20px;
+        }
+        .timeline-date {
+            font-weight: bold;
+            color: #7f8c8d;
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body style=" background-color: black; background-image: url(zedbg.jpg); background-size: cover; background-repeat: no-repeat;">
+
+    <header>
+        <img src="https://scontent.fmnl25-6.fna.fbcdn.net/v/t39.30808-6/486295253_1868939153914468_6269512954956990766_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeFNwIeWIBSanHvkH-6IBYCG4uCHZYPhXj_i4Idlg-FePyMESDzfDnPfWUYg3Fvh9vulED6waKzmzTm4Z8ka-EkH&_nc_ohc=qJ-ffza4tu0Q7kNvwEW1AuB&_nc_oc=AdlZx-_o_BOpXwV8XnKzZNTnx8tkWaGU2ZHyF3gLZ5WX7_g40Gr5HNjz-InP7J-1rfA&_nc_zt=23&_nc_ht=scontent.fmnl25-6.fna&_nc_gid=svyRNVISrTnESjSwr_zPTQ&oh=00_AfX5RpQfH2avMqsIFXwX-hfaveFOjJnshL7cN6lO93pKFw&oe=68A50B5D" alt="Zediah" class="profile-img">
+        <h1>Cedrick Jay A. Tobias</h1>
+        <p style="color: aliceblue;">The dreamer of vortex quanta</p>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p style="color: aliceblue;">I am Cedrick Jay Tobias, 22 years old. I always dreamed of life that is better than what I currently have. Even if I made alot of mistake and regretted things, I still think that it is just a part of the challenge of life... it's just part of the "plot" and if we are able to overcome it, we will be able to reach the life we are all hoping for. </p>
+
+        <p style="color: aliceblue;">I was born in Quezon city and raised in Caloocan but when I turned 12 I moved to Bohol, where I developed my passion for growth, moving there teached me about the hardships of life. My journey has taken me through this hardships and joys that shaped who I am today.</p>
+
+        <p style="color: aliceblue;"></p>
+    </section>
+
+    <section id="interests">
+        <h2>My Interests</h2>
+        <p>Discovering Something new having fun by:</p>
+        <ul>
+            <li>Watching documentaries</li>
+            <li>Playing RPG</li>
+            <li>Day Dreaming</li>
+        </ul>
+    </section>
+
+    <section id="timeline">
+        <h2>Life Timeline</h2>
+        <div class="timeline-item">
+            <span class="timeline-date">2020-2025:</span>
+        <p>Education or Work Experience </p>
+        <ul>
+            <li> 1st year at Bohol Island State University as Computer Engineering</li>
+            <li> took another first year at Mater Dei College as Information technology student focusing on web development and Human-computer Interaction</li> 
+            <li> lastly 2nd and 3rd year college at Immaculada Concepcion College.</li>
+        </ul>
+        </div>
+        <div class="timeline-item">
+            <span class="timeline-date"><b>Birthday</b></span>
+            <p>August 2, 2003</p>
+        </div>
+        
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <p>You can reach me at:</p>
+        <p>Email: <a href="Tobiascedrickjay@gmail.com.com">My email</a></p>
+    
+    </section>
+
+    <footer>
+        <p>&copy; <span id="year"></span> Zediah. All rights reserved.</p>
+    </footer>
+
+    <script>
+        
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

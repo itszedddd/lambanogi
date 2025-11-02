@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Team Lambanog Members</title>
+<!-- Fancy fonts from Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<!-- Glass Morphism Styles -->
+<link rel="stylesheet" href="glass-morphism.css" />
+<style>
+  /* Reset and base */
+  body {
+    margin: 0;
+    padding: 0;
+    background: url('lambag.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+    color: #403b36;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  header {
+    text-align: center;
+    margin: 2rem 1rem 0.5rem;
+  }
+  header h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    margin: 0;
+    color: #a66431;
+    text-shadow: 1px 1px 2px #6e4b24;
+  }
+  header p {
+    font-size: 1.25rem;
+    margin-top: 0.25rem;
+    color: #7a6a59;
+  }
+  main {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(166, 100, 49, 0.3);
+    padding: 2rem 3rem 3rem;
+    max-width: 720px;
+    width: 90vw;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: #925b1b;
+    text-align: center;
+  }
+  /* Members list container */
+  #members-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  /* Member card */
+  .member-card {
+    background: rgba(252, 246, 232, 0.8);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(166, 100, 49, 0.3);
+    padding: 1rem 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  /* Remove button on top right */
+  .remove-btn {
+    background: #d94f4f;
+    border: none;
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1.25rem;
+    cursor: pointer;
+    line-height: 1;
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 28px;
+    height: 28px;
+    user-select: none;
+    transition: background-color 0.3s ease;
+  }
+  .remove-btn:hover {
+    background: #b13636;
+  }
+
+  /* Edit social button */
+  .edit-social-btn {
+    background: #c58c3f;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.3s;
+  }
+  .edit-social-btn:hover {
+    background: #a67a35;
+  }
+
+  /* Social modal */
+  .social-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  .social-modal {
+    background: rgba(252, 246, 232, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 400px;
+    width: 90%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .social-modal h3 {
+    margin-top: 0;
+    color: #a67425;
+  }
+  .social-modal label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #a67425;
+  }
+  .social-modal input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #c58c3f;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+  .modal-buttons {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+  }
+  .modal-buttons button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .modal-buttons button[type="submit"] {
+    background: #c58c3f;
+    color: white;
+  }
+  .modal-buttons button[type="submit"]:hover {
+    background: #a67a35;
+  }
+  .modal-buttons button[type="button"] {
+    background: #666;
+    color: white;
+  }
+  .modal-buttons button[type="button"]:hover {
+    background: #555;
+  }
+  /* Member image */
+  .member-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #cbb07e;
+    background: #fff6db url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Cat_silhouette.svg/120px-Cat_silhouette.svg.png') no-repeat center/contain;
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+  }
+  .member-image.placeholder {
+    border: 3px solid #d2b45b;
+    background-size: contain !important;
+  }
+  /* Hidden file input */
+  .hidden-file-input {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0,0,0,0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  /* Editable member name */
+  .member-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin: 0 0 0.5rem;
+    color: #a66431;
+    cursor: text;
+    width: 100%;
+    text-align: center;
+    user-select: text;
+  }
+  .member-name[contenteditable="true"]:focus {
+    outline: 2px solid #c58c3f;
+    background: #fff8e1;
+  }
+  /* Editable details */
+  .member-details {
+    font-size: 1rem;
+    line-height: 1.3;
+    color: #5a4c3b;
+    background-color: #faf3dd;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    min-height: 55px;
+    resize: vertical;
+    border: 1.3px solid transparent;
+    cursor: text;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 0.5rem;
+  }
+  .member-details[contenteditable="true"]:focus {
+    border-color: #c58c3f;
+    background: #fff8e1;
+    outline: none;
+  }
+  /* Birthday, Age, Zodiac editable */
+  .editable-birthday, .editable-age, .editable-zodiac {
+    border-radius: 8px;
+    background-color: #fcf2c7;
+    padding: 4px 8px;
+    margin: 0 5px 0.5rem 0;
+    min-width: 50px;
+    text-align: center;
+    cursor: text;
+    width: calc(33% - 10px);
+    user-select: text;
+  }
+  .editable-birthday:focus, .editable-age:focus, .editable-zodiac:focus {
+    outline: 2px solid #c58c3f;
+    background-color: #fff8e1;
+  }
+  .extra-info-container {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  /* Social media links container */
+  .social-links {
+    width: 100%;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+  .social-links a {
+    margin: 0 6px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #a67425;
+    font-size: 1.15rem;
+  }
+  .social-links a:hover {
+    color: #925b1b;
+  }
+  /* Add member form */
+  #add-member-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1rem;
+    justify-content: center;
+    align-items: flex-start;
+    margin-bottom: 0;
+    max-width: 720px;
+    width: 90vw;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+  #add-member-form input,
+  #add-member-form textarea {
+    font-family: inherit;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(166, 116, 37, 0.5);
+    border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    color: #403b36;
+    transition: all 0.3s ease;
+  }
+  #add-member-form input:focus,
+  #add-member-form textarea:focus {
+    border-color: rgba(146, 91, 27, 0.8);
+    background: rgba(255, 255, 255, 0.4);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(146, 91, 27, 0.2);
+  }
+  #new-member-name {
+    flex: 1 1 180px;
+    min-width: 180px;
+  }
+  /* Image label styled as avatar for click */
+  #add-member-image-label {
+    flex: 1 1 120px;
+    min-width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid rgba(203, 176, 126, 0.7);
+    background: rgba(255, 246, 219, 0.8) url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Cat_silhouette.svg/120px-Cat_silhouette.svg.png') no-repeat center/contain;
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a67425;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: center;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+  #add-member-image-label:hover {
+    border-color: rgba(146, 91, 27, 0.8);
+    color: #925b1b;
+    background-color: rgba(255, 246, 219, 0.9);
+    transform: scale(1.05);
+  }
+  #new-member-image {
+    display: none;
+  }
+  #new-member-birthday,
+  #new-member-age,
+  #new-member-zodiac,
+  #new-member-facebook,
+  #new-member-twitter,
+  #new-member-instagram {
+    flex: 1 1 100px;
+    min-width: 100px;
+  }
+  #new-member-details {
+    flex: 1 1 100%;
+    min-width: 260px;
+    height: 70px;
+    resize: vertical;
+  }
+  #add-member-btn {
+    background: rgba(166, 116, 37, 0.8);
+    backdrop-filter: blur(5px);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 0.55rem 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: 1 1 120px;
+    min-width: 120px;
+    transition: all 0.3s ease;
+    align-self: flex-end;
+    height: 46px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+  #add-member-btn:hover {
+    background: rgba(146, 91, 27, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+  /* Instruction text */
+  #edit-instructions {
+    font-size: 0.9rem;
+    color: #a67a3f;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  footer {
+    margin: 2rem 1rem 2rem;
+    color: #baa97a;
+    font-size: 0.9rem;
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* Falling leaves animation */
+  #leaves-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .leaf {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: linear-gradient(135deg, #a66431, #8a4e1f);
+    border-radius: 50% 0 50% 50%;
+    transform: rotate(45deg);
+    opacity: 0.7;
+    animation-name: fall;
+    animation-timing-function: linear;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(-100px) rotate(0deg);
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="leaves-container"></div>
+
+<header>
+  <h1>Team Lambanog</h1>
+  <p style="color: #403b36;">Sharing kakupalan together</p>
+</header>
+
+<main>
+  <h2>Members</h2>
+  <div id="edit-instructions">Practice gumawa ng website.</div>
+  <ul id="members-list" aria-label="List of Team Lambanog members" role="list">
+    <!-- Members inserted by JavaScript -->
+  </ul>
+
+  <button id="toggle-leaves-btn" aria-label="Toggle Leaves">Toggle Leaves</button>
+  <form id="add-member-form" aria-label="Add a new member" onsubmit="return false;">
+    <input type="text" id="new-member-name" placeholder="Name" aria-label="New member name" required />
+    <label id="add-member-image-label" for="new-member-image" title="Click to upload photo">Upload Image</label>
+    <input type="file" id="new-member-image" accept="image/*" aria-label="Upload new member image file" />
+    <input type="date" id="new-member-birthday" placeholder="Birthday" aria-label="New member birthday" />
+    <input type="number" id="new-member-age" min="0" max="150" placeholder="Age" aria-label="New member age" />
+    <input type="text" id="new-member-zodiac" placeholder="Zodiac" aria-label="New member zodiac" maxlength="20" />
+    <input type="url" id="new-member-facebook" placeholder="Facebook URL" aria-label="Facebook URL" />
+    <input type="url" id="new-member-twitter" placeholder="Twitter URL" aria-label="Twitter URL" />
+    <input type="url" id="new-member-instagram" placeholder="Instagram URL" aria-label="Instagram URL" />
+    <textarea id="new-member-details" placeholder="Details (optional)" aria-label="New member details"></textarea>
+    <button id="add-member-btn" aria-label="Add new member">Add Member</button>
+  </form>
+</main>
+
+<footer>
+  Made by Team Lambanog
+</footer>
+
+<script>
+  const membersListEl = document.getElementById('members-list');
+  const addMemberForm = document.getElementById('add-member-form');
+  const newNameInput = document.getElementById('new-member-name');
+  const newImageInput = document.getElementById('new-member-image');
+  const newDetailsInput = document.getElementById('new-member-details');
+  const newBirthdayInput = document.getElementById('new-member-birthday');
+  const newAgeInput = document.getElementById('new-member-age');
+  const newZodiacInput = document.getElementById('new-member-zodiac');
+  const newFacebookInput = document.getElementById('new-member-facebook');
+  const newTwitterInput = document.getElementById('new-member-twitter');
+  const newInstagramInput = document.getElementById('new-member-instagram');
+  const addMemberImageLabel = document.getElementById('add-member-image-label');
+  let members = []; // Global members array
+
+  // Helper: fallback image URL if none or broken
+  const placeholderImage = 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Cat_silhouette.svg/120px-Cat_silhouette.svg.png';
+
+  // API base URL - use current host to work on mobile and tunnels
+  // For dev tunnels, try to detect if we're on a tunnel and adjust accordingly
+  let API_BASE;
+  if (window.location.hostname.includes('devtunnels.ms') || window.location.hostname.includes('asse.devtunnels.ms')) {
+    // For dev tunnels, use the same host and port
+    API_BASE = `${window.location.protocol}//${window.location.hostname}:${window.location.port}/api`;
+  } else {
+    // For localhost, use localhost:5500
+    API_BASE = `${window.location.protocol}//localhost:5500/api`;
+  }
+
+  console.log('API_BASE:', API_BASE); // Debug log
+
+  // Fetch members from API
+  async function fetchMembers() {
+    try {
+      console.log('Fetching members from:', `${API_BASE}/members`);
+      const response = await fetch(`${API_BASE}/members`);
+      console.log('Response status:', response.status);
+      if (!response.ok) throw new Error('Failed to fetch members');
+      members = await response.json();
+      console.log('Fetched members:', members);
+      renderMembers();
+    } catch (error) {
+      console.error('Error fetching members:', error);
+      // Fallback to local storage or show error
+      alert('Failed to load members from server. Please check your connection.');
+    }
+  }
+
+  // Create a member card element from member data
+  function createMemberCard(memberData) {
+    const li = document.createElement('li');
+    li.className = 'member-card';
+    li.setAttribute('data-id', memberData.id);
+
+    // Remove button
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-btn';
+    removeBtn.setAttribute('aria-label', `Remove member ${memberData.name}`);
+    removeBtn.textContent = '×';
+    removeBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (confirm(`Are you sure you want to remove ${memberData.name}?`)) {
+        try {
+          const response = await fetch(`${API_BASE}/members/${memberData.id}`, { method: 'DELETE' });
+          if (!response.ok) throw new Error('Failed to delete member');
+          await fetchMembers(); // Refresh list
+        } catch (error) {
+          console.error('Error deleting member:', error);
+          alert('Failed to delete member');
+        }
+      }
+    });
+    li.appendChild(removeBtn);
+
+    // Member image
+    const img = document.createElement('img');
+    img.className = 'member-image';
+    img.src = memberData.image ? `${API_BASE.replace('/api', '')}/uploads/${memberData.image}` : placeholderImage;
+    img.alt = `Picture of ${memberData.name}`;
+    img.title = "Click to change picture";
+    img.onerror = () => {
+      img.src = placeholderImage;
+      img.classList.add('placeholder');
+    };
+    li.appendChild(img);
+
+    // Hidden file input for image upload
+    const imageFileInput = document.createElement('input');
+    imageFileInput.type = 'file';
+    imageFileInput.accept = 'image/*';
+    imageFileInput.className = 'hidden-file-input';
+    imageFileInput.setAttribute('aria-label', `Upload image file for ${memberData.name}`);
+    li.appendChild(imageFileInput);
+
+    img.addEventListener('click', () => {
+      imageFileInput.click();
+    });
+
+    imageFileInput.addEventListener('change', async () => {
+      if (imageFileInput.files && imageFileInput.files[0]) {
+        const formData = new FormData();
+        formData.append('image', imageFileInput.files[0]);
+        // Include current data to avoid overwriting
+        Object.keys(memberData).forEach(key => {
+          if (key !== 'image') formData.append(key, memberData[key] || '');
+        });
+
+        try {
+          const response = await fetch(`${API_BASE}/members/${memberData.id}`, {
+            method: 'PUT',
+            body: formData
+          });
+          if (!response.ok) throw new Error('Failed to update image');
+          await fetchMembers(); // Refresh list
+        } catch (error) {
+          console.error('Error updating image:', error);
+          alert('Failed to update image');
+        }
+      }
+    });
+
+    // Editable text helper
+    function createEditableDiv(className, text, ariaLabel, field) {
+      const d = document.createElement('div');
+      d.className = className;
+      d.contentEditable = 'true';
+      d.spellcheck = false;
+      d.textContent = text || '';
+      d.setAttribute('aria-label', ariaLabel);
+      d.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          d.blur();
+        }
+      });
+      d.addEventListener('blur', async () => {
+        const newValue = d.textContent.trim();
+        if (newValue !== (memberData[field] || '')) {
+          await updateMemberField(memberData.id, field, newValue);
+        }
+      });
+      return d;
+    }
+
+    const nameEl = createEditableDiv('member-name', memberData.name, `Edit name of member ${memberData.name}`, 'name');
+    const detailsEl = createEditableDiv('member-details', memberData.details, `Edit details of member ${memberData.name}`, 'details');
+    const birthdayEl = createEditableDiv('editable-birthday', memberData.birthday, `Edit birthday of member ${memberData.name}`, 'birthday');
+    const ageEl = createEditableDiv('editable-age', memberData.age, `Edit age of member ${memberData.name}`, 'age');
+    const zodiacEl = createEditableDiv('editable-zodiac', memberData.zodiac, `Edit zodiac of member ${memberData.name}`, 'zodiac');
+
+    li.appendChild(nameEl);
+    li.appendChild(detailsEl);
+
+    const extraInfoContainer = document.createElement('div');
+    extraInfoContainer.className = 'extra-info-container';
+    extraInfoContainer.appendChild(birthdayEl);
+    extraInfoContainer.appendChild(ageEl);
+    extraInfoContainer.appendChild(zodiacEl);
+    li.appendChild(extraInfoContainer);
+
+    const socialDiv = document.createElement('div');
+    socialDiv.className = 'social-links';
+
+    // Edit social button
+    const editSocialBtn = document.createElement('button');
+    editSocialBtn.className = 'edit-social-btn';
+    editSocialBtn.textContent = 'Edit Social';
+    editSocialBtn.setAttribute('aria-label', `Edit social media links for ${memberData.name}`);
+    editSocialBtn.addEventListener('click', () => {
+      openSocialEditModal(memberData);
+    });
+    socialDiv.appendChild(editSocialBtn);
+
+    const icons = {
+      facebook: `<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="#3b5998" xmlns="http://www.w3.org/2000/svg"><path d="M22.675 0h-21.35C.595 0 0 .592 0 1.321v21.357C0 23.406.595 24 1.325 24H12.82V14.708H9.691v-3.62h3.13V8.413c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.463.099 2.794.143v3.237l-1.917.001c-1.504 0-1.796.715-1.796 1.763v2.31h3.588l-.467 3.62h-3.121V24h6.116c.73 0 1.324-.594 1.324-1.322V1.32C24 .592 23.406 0 22.675 0z"/></svg>`,
+      twitter: `<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="#1DA1F2" xmlns="http://www.w3.org/2000/svg"><path d="M23.954 4.569a10.03 10.03 0 01-2.825.775 4.93 4.93 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.916 4.916 0 00-8.38 4.482A13.94 13.94 0 011.67 3.149 4.913 4.913 0 003.195 9.723 4.9 4.9 0 01.964 9.13v.061a4.914 4.914 0 003.946 4.81 4.902 4.902 0 01-2.212.084 4.916 4.916 0 004.587 3.417 9.867 9.867 0 01-6.102 2.105c-.395 0-.779-.023-1.17-.067a13.92 13.92 0 007.548 2.209c9.054 0 14-7.496 14-13.986 0-.21 0-.423-.015-.633A9.936 9.936 0 0024 4.59z"/></svg>`,
+      instagram: `<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="#c13584" xmlns="http://www.w3.org/2000/svg"><path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5a3.75 3.75 0 003.75-3.75v-8.5A3.75 3.75 0 0016.25 4h-8.5zm7.625 1.5a1.125 1.125 0 110 2.25 1.125 1.125 0 010-2.25zm-4.375 2a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2.25a2.25 2.25 0 100 4.5 2.25 2.25 0 000-4.5z"/></svg>`
+    };
+
+    ['facebook', 'twitter', 'instagram'].forEach(platform => {
+      const link = document.createElement('a');
+      link.href = memberData[platform] || '#';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer nofollow';
+      link.setAttribute('aria-label', `Visit ${platform} profile`);
+      link.innerHTML = icons[platform];
+      if (!memberData[platform]) {
+        link.style.pointerEvents = 'none';
+        link.style.opacity = '0.4';
+      }
+      socialDiv.appendChild(link);
+    });
+    li.appendChild(socialDiv);
+
+    return li;
+  }
+
+  // Update a single field of a member
+  async function updateMemberField(id, field, value) {
+    const formData = new FormData();
+    const currentMember = members.find(m => m.id === id);
+    Object.keys(currentMember).forEach(key => {
+      formData.append(key, key === field ? value : (currentMember[key] || ''));
+    });
+
+    try {
+      const response = await fetch(`${API_BASE}/members/${id}`, {
+        method: 'PUT',
+        body: formData
+      });
+      if (!response.ok) throw new Error('Failed to update member');
+      await fetchMembers(); // Refresh list
+    } catch (error) {
+      console.error('Error updating member:', error);
+      alert('Failed to update member');
+    }
+  }
+
+  // Render all members from list
+  function renderMembers() {
+    membersListEl.innerHTML = '';
+    members.forEach(member => {
+      const card = createMemberCard(member);
+      membersListEl.appendChild(card);
+    });
+  }
+
+  // Update upload image preview on form label
+  function updateAddMemberImageLabelPreview(file) {
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        addMemberImageLabel.style.backgroundImage = `url('${evt.target.result}')`;
+        addMemberImageLabel.style.backgroundSize = 'cover';
+        addMemberImageLabel.style.color = 'transparent';
+        addMemberImageLabel.textContent = '';
+      };
+      reader.readAsDataURL(file);
+    } else {
+      addMemberImageLabel.style.backgroundImage = `url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Cat_silhouette.svg/120px-Cat_silhouette.svg.png')`;
+      addMemberImageLabel.style.backgroundSize = 'contain';
+      addMemberImageLabel.style.color = '#a67425';
+      addMemberImageLabel.textContent = 'Upload Image';
+    }
+  }
+
+  newImageInput.addEventListener('change', () => {
+    if (newImageInput.files && newImageInput.files[0]) {
+      updateAddMemberImageLabelPreview(newImageInput.files[0]);
+    } else {
+      updateAddMemberImageLabelPreview(null);
+    }
+  });
+
+  // Add member handler form submit
+  addMemberForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = newNameInput.value.trim();
+    const details = newDetailsInput.value.trim();
+    const birthday = newBirthdayInput.value.trim();
+    const age = newAgeInput.value.trim();
+    const zodiac = newZodiacInput.value.trim();
+    const facebook = newFacebookInput.value.trim();
+    const twitter = newTwitterInput.value.trim();
+    const instagram = newInstagramInput.value.trim();
+
+    if (!name) {
+      newNameInput.focus();
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('details', details);
+    formData.append('birthday', birthday);
+    formData.append('age', age);
+    formData.append('zodiac', zodiac);
+    formData.append('facebook', facebook);
+    formData.append('twitter', twitter);
+    formData.append('instagram', instagram);
+    if (newImageInput.files && newImageInput.files[0]) {
+      formData.append('image', newImageInput.files[0]);
+    }
+
+    try {
+      const response = await fetch(`${API_BASE}/members`, {
+        method: 'POST',
+        body: formData
+      });
+      if (!response.ok) throw new Error('Failed to add member');
+      addMemberForm.reset();
+      updateAddMemberImageLabelPreview(null);
+      newNameInput.focus();
+      await fetchMembers(); // Refresh list
+    } catch (error) {
+      console.error('Error adding member:', error);
+      alert('Failed to add member');
+    }
+  });
+
+  // Initial label preview reset
+  updateAddMemberImageLabelPreview(null);
+
+  // Social media edit modal
+  function openSocialEditModal(memberData) {
+    // Create modal overlay
+    const modal = document.createElement('div');
+    modal.className = 'social-modal-overlay';
+    modal.innerHTML = `
+      <div class="social-modal">
+        <h3>Edit Social Media Links for ${memberData.name}</h3>
+        <form id="social-edit-form">
+          <label for="edit-facebook">Facebook URL:</label>
+          <input type="url" id="edit-facebook" value="${memberData.facebook || ''}" placeholder="https://facebook.com/username" />
+
+          <label for="edit-twitter">Twitter URL:</label>
+          <input type="url" id="edit-twitter" value="${memberData.twitter || ''}" placeholder="https://twitter.com/username" />
+
+          <label for="edit-instagram">Instagram URL:</label>
+          <input type="url" id="edit-instagram" value="${memberData.instagram || ''}" placeholder="https://instagram.com/username" />
+
+          <div class="modal-buttons">
+            <button type="submit">Save</button>
+            <button type="button" id="cancel-social-edit">Cancel</button>
+          </div>
+        </form>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    // Handle form submission
+    const form = modal.querySelector('#social-edit-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const facebook = modal.querySelector('#edit-facebook').value.trim();
+      const twitter = modal.querySelector('#edit-twitter').value.trim();
+      const instagram = modal.querySelector('#edit-instagram').value.trim();
+
+      const formData = new FormData();
+      Object.keys(memberData).forEach(key => {
+        if (key === 'facebook') formData.append(key, facebook);
+        else if (key === 'twitter') formData.append(key, twitter);
+        else if (key === 'instagram') formData.append(key, instagram);
+        else formData.append(key, memberData[key] || '');
+      });
+
+      try {
+        const response = await fetch(`${API_BASE}/members/${memberData.id}`, {
+          method: 'PUT',
+          body: formData
+        });
+        if (!response.ok) throw new Error('Failed to update social links');
+        document.body.removeChild(modal);
+        await fetchMembers(); // Refresh list
+      } catch (error) {
+        console.error('Error updating social links:', error);
+        alert('Failed to update social links');
+      }
+    });
+
+    // Handle cancel
+    modal.querySelector('#cancel-social-edit').addEventListener('click', () => {
+      document.body.removeChild(modal);
+    });
+
+    // Close modal when clicking outside
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        document.body.removeChild(modal);
+      }
+    });
+  }
+
+  // Initial fetch and render
+  fetchMembers();
+</script>
+<script src="team-lambanog.js"></script>
+</body>
+</html>
